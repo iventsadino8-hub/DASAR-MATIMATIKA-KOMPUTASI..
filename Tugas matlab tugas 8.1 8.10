@@ -1,0 +1,190 @@
+% soal 8.1
+u = [2.1];
+v = [5, -2];
+u_plus_v = u + v;
+u_min_v  = u - v;
+
+x0 = 1;
+y0 = 3;
+
+figure;
+hold on;
+grid on;
+
+quiver(x0, y0, u(1), u(2), 0, 'r', 'LineWidth', 2, 'MaxHeadSize', 0.3);
+quiver(x0, y0, v(1), v(2), 0, 'b', 'LineWidth', 2, 'MaxHeadSize', 0.3);
+quiver(x0, y0, u_plus_v(1), u_plus_v(2), 0, 'g', 'LineWidth', 2, 'MaxHeadSize', 0.3);
+quiver(x0, y0, u_min_v(1), u_min_v(2), 0, 'm', 'LineWidth', 2, 'MaxHeadSize', 0.3);
+
+plot(x0, y0, 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 6);
+text(x0 - 0.5, y0 - 0.4, 'P_0(1,3)', 'FontWeight', 'bold');
+
+axis equal;
+xlim([-4 10]);
+ylim([-1 8]);
+xlabel('Sumbu X');
+ylabel('Sumbu Y');
+title('Visualisasi Vektor dengan Titik Pangkal P_0 = <1, 3>');
+legend('u = <2, 1>', 'v = <5, -2>', 'u + v = <7, -1>', 'u - v = <-3, 3>', 'Location', 'best');
+hold off;
+
+
+
+
+% soal 8.2
+u = [-5, -3];
+v = [1,7];
+
+u_plus_v = u + v;
+u_minus_v = u - v;
+
+figure;
+hold on;
+grid on;
+
+quiver(x0, y0, u(1), u(2), 0, 'r', 'LineWidth', 1.5, 'MaxHeadSize', 0.2);
+quiver(x0, y0, v(1), v(2), 0, 'b', 'LineWidth', 1.5, 'MaxHeadSize', 0.2);
+quiver(x0, y0, u_plus_v(1), u_plus_v(2), 0, 'g', 'LineWidth', 1.5, 'MaxHeadSize', 0.2);
+quiver(x0, y0, u_minus_v(1), u_minus_v(2), 0, 'm', 'LineWidth', 1.5, 'MaxHeadSize', 0.2);
+
+plot(x0, y0, 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 6);
+text(x0 + 0.3, y0, 'P(1,3)', 'FontWeight', 'bold');
+
+
+axis([-7 5 -9 12]);
+xlabel('Sumbu X');
+ylabel('Sumbu Y');
+title('Visualisasi Vektor dengan Titik Pangkal P(1, 3)');
+legend('u = <-5, -3>', 'v = <1, 7>', 'u + v = <-4, 4>', 'u - v = <-6, -10>', 'Titik P', 'Location', 'best');
+hold off;
+
+
+
+
+% soal 8.3
+x = 2*t.^2 + 6*t + 4;
+y = -t - 5;
+
+figure('Name', 'Soal 8.3 - Grafik Persamaan Parametrik');
+
+subplot(1, 2, 1);
+plot(t, x, 'b-', 'LineWidth', 1.5);
+hold on;
+plot(t, y, 'r--', 'LineWidth', 1.5);
+grid on;
+title('Grafik x(t) dan y(t) terhadap t');
+xlabel('t');
+ylabel('Nilai Fungsi');
+legend('x(t) = 2t^2 + 6t + 4', 'y(t) = -t - 5', 'Location', 'best');
+
+subplot(1, 2, 2);
+plot(x, y, 'g-', 'LineWidth', 1.5);
+grid on;
+title('Grafik Parametrik x(t) vs y(t)');
+xlabel('x(t)');
+ylabel('y(t)');
+
+
+
+
+% soal 8.4
+x = 10 * cos(t);
+y = 15 * sin(t);
+
+figure;
+plot(x, y, 'b-', 'LineWidth', 2);
+
+axis equal;
+grid on;
+
+title('Grafik Persamaan Elips: x(t) = 10 cos(t), y(t) = 15 sin(t)');
+xlabel('x(t)');
+ylabel('y(t)');
+
+
+
+
+% soal 8.9
+>>  u = [2,1];
+v = [4,2];
+
+a = 2*u + v
+b = u - 2*v
+c = 4*u
+d = 3*v
+e = -5*u
+f = -2*v
+
+a = 1×2
+     8     4
+
+
+b = 1×2
+     -6     -3
+
+
+c = 1×2
+     8     4
+
+
+d = 1×2
+     12     6
+
+
+e = 1×2
+     -10     -5
+
+
+f = 1×2
+     -8     -4
+
+% soal 8.10
+> u = [ 2,4 ]
+
+u = 1×2
+     2     4
+
+>> v = [3,4]
+
+v = 1×2
+     3     4
+
+>> mag_u = norm(u)
+
+
+mag_v = norm(v)
+
+
+mag_u_plus_v = norm(u + v)
+
+
+mag_2u = norm(2 * u)
+
+
+mag_min3u = norm(-3 * u)
+
+mag_u =
+
+    4.4721
+
+
+mag_v =
+
+     5
+
+
+mag_u_plus_v =
+
+    9.4340
+
+
+mag_2u =
+
+    8.9443
+
+
+mag_min3u =
+
+   13.4164
+
+
