@@ -1,0 +1,119 @@
+>> % soal bab 11
+>> % soal 11
+>> syms x
+>> integran = (-20*x) / (1 + x^2)^2;
+>> fx = int(integran, x)
+ 
+fx =f_sederhana = simplify(f)
+
+ 
+10/(x^2 + 1)
+> % soal 11.2
+>> 
+>> syms x z
+>> fungsi = (5*x) / (1 + z^2);
+>> hasil_integral = int(fungsi, z)
+ 
+hasil_integral =
+5*x*atan(z)
+
+> % soal 11.3
+>> f = @(x) 2 * x .* log(1 + x);
+
+>> hasil = integral(f, 0, 1);
+
+>> disp(hasil)
+    0.5000
+    
+>> % soal 11.4
+>> syms x t
+>> f = int(2*x, x, 1, cos(t))
+ 
+f =
+ 
+-sin(t)^2
+ 
+>> f_sederhana = simplify(f)
+
+ 
+f_sederhana =
+ 
+-sin(t)^2
+
+ >> % soal 11.5
+>> syms a b c s x
+
+>> M = [a*x, b*x^2; c*x^3, s];
+
+>> f = int(M, x)
+ 
+f =
+ 
+[(a*x^2)/2, (b*x^3)/3]
+[(c*x^4)/4,       s*x]
+
+ > % soal 11.6
+>> f = @(x) x .* exp(-x.^3 + 5);
+>> hasil = integral(f, 0, 2);
+
+>> fprintf('Hasil integral = %.4f\n', hasil);
+Hasil integral = 66.9816
+
+>> % soal 11.7
+>> f = @(x) 1 ./ (x.^2 - 4*x - 10);
+
+>> hasil = integral(f, 0, 5);
+>> disp(hasil)
+
+   -0.4544
+
+   >> % soal 11.8
+>> syms x y
+>> f = 2*x + 3*y + 10;
+>> int_x = int(f, x, 1, 5);
+>> hasil = int(int_x, y, 0, 5);
+
+>> disp(hasil)
+470
+
+>> % soal 11.9
+>> f = @(x, y) 25*x.^2 + 15*y;
+
+
+hasil = integral2(f, 1, 2, 0, 3);
+
+
+disp(hasil)
+  242.5000
+
+  > % soal 11.10
+>> f = @(x, y) exp(2*x + y);
+
+
+hasil = integral2(f, 0, 2, 0, 3, 'AbsTol', 0.0001, 'RelTol', 0.0001)
+
+hasil =
+
+  511.4747
+
+  > % soal 11.11
+>> f = @(x, y) x .* sin(y);
+
+hasil = integral2(f, 0, 7, 0, 10, 'AbsTol', 0.0001, 'RelTol', 0.0001)
+
+hasil =
+
+   45.0573
+
+   > % soal 11.12
+>> f = @(x, y, z) 4*x + 3*y + 2*z;
+
+hasil = integral3(f, -2, 5, 0, 3, 0, 2)
+
+hasil =
+
+   525
+
+
+   % soal 11.13 error
+   
