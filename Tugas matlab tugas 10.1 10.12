@@ -1,0 +1,185 @@
+>> % soal Bab 10
+>> % 10.1
+>> x = linspace(-5, 5, 50);
+>> y = linspace(-pi, pi, 50);
+>> [X, Y] = meshgrid(x, y);
+
+>> Z = 2 * X .* cos(2 * Y);
+>> figure;
+surf(X, Y, Z);
+>> title('Grafik f(x, y) = 2x cos(2y)');
+xlabel('Sumbu X');
+ylabel('Sumbu Y');
+zlabel('f(x, y)');
+>> colorbar;        % Menampilkan skala warna
+shading interp;  % Menghaluskan gradasi warna permukaan
+grid on;
+>> % soal 10.2
+>> syms x h
+>> f1 = limit(sin(2*x) / (2*x), x, 0)
+
+ 
+f1 =
+ 
+1
+ 
+>> f2 = limit((cos(2*x + h) - cos(2*x)) / h, h, 0)
+ 
+f2 =
+ 
+-sin(2*x)
+
+% soal 10.4
+> syms t
+>> y = cos(4*t);
+
+>> d3y  = diff(y, t, 3)
+ 
+d3y =
+ 
+64*sin(4*t)
+ 
+>> d4y  = diff(y, t, 4)
+ 
+d4y =
+ 
+256*cos(4*t)
+ 
+>> d7y  = diff(y, t, 7)
+ 
+d7y =
+ 
+16384*sin(4*t)
+ 
+>> d12y = diff(y, t, 12)
+ 
+d12y =
+ 
+16777216*cos(4*t)
+ 
+>> d15y = diff(y, t, 15)
+ 
+d15y =
+ 
+1073741824*sin(4*t)
+> % soal 10.5
+>> syms x y
+>> z = y^2 * cos(y * x^2);
+>> dz_dx = diff(z, x)
+ 
+dz_dx =
+ 
+-2*x*y^3*sin(x^2*y)
+ 
+>> dz_dy = diff(z, y)
+ 
+dz_dy =
+ 
+2*y*cos(x^2*y) - x^2*y^2*sin(x^2*y)
+ >> % soal 10.6
+>> syms x y
+
+
+
+
+>> % soal 10.7
+>> syms x y z
+>> f = z*y + 4*x*z + 5*z*y;
+
+>> df_dx = diff(f, x)
+ 
+df_dx =
+ 
+4*z
+ 
+>> df_dy = diff(f, y)
+ 
+df_dy =
+ 
+6*z
+ 
+>> df_dz = diff(f, z)
+ 
+df_dz =
+ 
+4*x + 6*y
+
+ >> % soal 10.8
+>> syms x y z
+
+>> f = 2*x*y*sin(z) + 3*z*sin(x)*cos(x);
+>> grad_f = gradient(f, [x, y, z])
+ 
+grad_f =
+ 
+3*z*cos(x)^2 - 3*z*sin(x)^2 + 2*y*sin(z)
+                              2*x*sin(z)
+          3*cos(x)*sin(x) + 2*x*y*cos(z)
+
+ >> % soal 10.10
+>> syms x
+>> z = (sin(6*x^2))^2;
+>> dz_dx = diff(z, x)
+ 
+dz_dx =
+ 
+24*x*cos(6*x^2)*sin(6*x^2)
+ 
+>> dz_dx_sederhana = simplify(dz_dx)
+ 
+dz_dx_sederhana =
+ 
+12*x*sin(12*x^2)
+>> % soal 10.9
+>> syms x y
+>> f_sym = -(cos(4*x) + sin(4*y))^3;
+>> grad_f = gradient(f_sym, [x, y]);
+
+>> disp('Gradien f(x, y) adalah:');
+pretty(grad_f)
+
+Gradien f(x, y) adalah:
+/                                2    \
+|  sin(4 x) (cos(4 x) + sin(4 y))  12 |
+|                                     |
+|                                2    |
+\ -cos(4 y) (cos(4 x) + sin(4 y))  12 /
+
+>> [X, Y] = meshgrid(-0.8:0.08:0.8, -0.8:0.08:0.8);
+>> F = -(cos(4*X) + sin(4*Y)).^3;
+>> [dFdx, dFdy] = gradient(F, 0.08, 0.08);
+>> figure;
+>> contour(X, Y, F, 15, 'LineWidth', 1.2);
+hold on;
+>> quiver(X, Y, dFdx, dFdy, 'r', 'LineWidth', 1);
+hold off;
+>> title('Pola Grafik Gradien f(x, y) = -(cos(4x) + sin(4y))^3');
+>> xlabel('Sumbu x');
+>> ylabel('Sumbu y');
+>> colorbar;
+>> grid on;
+
+> % soal 10.12
+>> v = [4 3 1 2 5 8 9 7];
+>> [nilai_maks, posisi_maks] = max(v)
+
+
+nilai_maks =
+
+     9
+
+
+posisi_maks =
+
+     7
+
+>> [nilai_min, posisi_min] = min(v)
+
+nilai_min =
+
+     1
+
+
+posisi_min =
+
+     3
